@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>WinExe</OutputType><UseWindowsForms>true</UseWindowsForms><Product>Mystery Game</Product><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
+</Project>

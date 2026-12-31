@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <!-- The version of this release. Raise it before building a new installer. -->
+    <Version>1.0.0</Version>
+    <!-- Where installed copies look for updates, as "account/repository" on GitHub. Leave it empty to turn updates off. -->
+    <UpdateRepository>officialaxo/ClipThat</UpdateRepository>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Product>ClipThat</Product>
+    <Company>ClipThat</Company>
+    <Copyright>MIT License, ClipThat contributors</Copyright>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- Keeps the folder it was built in, and with that a user name, out of the programs. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/ClipThat/</PathMap>
+  </PropertyGroup>
+</Project>

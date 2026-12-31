@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><ApplicationIcon>..\..\assets\clipthat.ico</ApplicationIcon><OutputType>Exe</OutputType><UseWindowsForms>true</UseWindowsForms></PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\..\src\ClipThat.Engine\ClipThat.Engine.csproj" /></ItemGroup>
+</Project>

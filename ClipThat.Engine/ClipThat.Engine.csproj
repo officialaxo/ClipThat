@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationIcon>..\..\assets\clipthat.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <AssemblyTitle>ClipThat</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClipThat.Core\ClipThat.Core.csproj" />
+    <InternalsVisibleTo Include="ClipThat" />
+    <InternalsVisibleTo Include="ClipCheck" />
+    <InternalsVisibleTo Include="EditCheck" />
+    <InternalsVisibleTo Include="VoiceCheck" />
+    <InternalsVisibleTo Include="ThemeCheck" />
+    <InternalsVisibleTo Include="FpsCheck" />
+    <EmbeddedResource Include="..\..\assets\clap.wav" LogicalName="clap.wav" />
+    <EmbeddedResource Include="Scenes\*.hlsl" LogicalName="%(Filename)%(Extension)" />
+    <Reference Include="sherpa-onnx"><HintPath>..\..\lib\sherpa-onnx\sherpa-onnx.dll</HintPath></Reference>
+    <None Include="..\..\lib\sherpa-onnx\sherpa-onnx-c-api.dll;..\..\lib\sherpa-onnx\onnxruntime.dll;..\..\lib\THIRD-PARTY.txt" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="..\..\assets\voice\*" Link="voice\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+</Project>

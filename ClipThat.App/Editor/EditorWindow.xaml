@@ -1,0 +1,137 @@
+<local:AppWindow x:Class="ClipThat.App.Editor.EditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ClipThat.App"
+        xmlns:editor="clr-namespace:ClipThat.App.Editor"
+        Title="Edit clip" Width="1220" Height="800" MinWidth="960" MinHeight="620">
+    <Window.Resources>
+        <Style x:Key="Tool" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <TextBlock Text="{Binding}" FontSize="13" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Symbol" TargetType="Button" BasedOn="{StaticResource Quiet}">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        </Style>
+        <Style x:Key="Name" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,16,0,8" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <DockPanel x:Name="Workspace" Margin="16">
+            <ScrollViewer DockPanel.Dock="Bottom" Height="196" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <Border Background="{DynamicResource Side}" CornerRadius="8"><editor:TimelineView x:Name="Line" /></Border>
+            </ScrollViewer>
+            <DockPanel DockPanel.Dock="Bottom" Margin="0,12" LastChildFill="False">
+                <Button x:Name="SplitButton" Style="{StaticResource Tool}" Tag="&#xE8C6;" Content="Split" ToolTip="S" Click="OnSplit" />
+                <Button x:Name="TextButton" Style="{StaticResource Tool}" Tag="&#xE8D2;" Content="Text" Click="OnAddText" />
+                <Button x:Name="ImageButton" Style="{StaticResource Tool}" Tag="&#xEB9F;" Content="Image" Click="OnAddImage" />
+                <Button x:Name="SoundButton" Style="{StaticResource Tool}" Tag="&#xE8D6;" Content="Sound" Click="OnAddSound" />
+                <Button x:Name="HideButton" Style="{StaticResource Tool}" Tag="&#xE80A;" Content="Hide" Click="OnAddHide" />
+                <Button x:Name="SaveButton" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Save" MinWidth="92" Click="OnSave" />
+                <Button x:Name="SaveNewButton" DockPanel.Dock="Right" Content="Save as new clip" Margin="0,0,8,0" Click="OnSaveNew" />
+                <Button DockPanel.Dock="Right" Style="{StaticResource Symbol}" Content="&#xE8A3;" Margin="0,0,12,0" AutomationProperties.Name="Zoom in" Click="OnZoomIn" />
+                <Button DockPanel.Dock="Right" Style="{StaticResource Symbol}" Content="&#xE71F;" AutomationProperties.Name="Zoom out" Click="OnZoomOut" />
+                <Button x:Name="RedoButton" DockPanel.Dock="Right" Style="{StaticResource Symbol}" Content="&#xE7A6;" Margin="0,0,12,0" AutomationProperties.Name="Redo" Click="OnRedo" />
+                <Button x:Name="UndoButton" DockPanel.Dock="Right" Style="{StaticResource Symbol}" Content="&#xE7A7;" AutomationProperties.Name="Undo" Click="OnUndo" />
+            </DockPanel>
+            <Border DockPanel.Dock="Right" Width="292" Margin="16,0,0,0" Background="{DynamicResource Card}" CornerRadius="8">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel Margin="18,16">
+                        <DockPanel>
+                            <Button x:Name="DeleteButton" DockPanel.Dock="Right" Style="{StaticResource Symbol}" Content="&#xE74D;" AutomationProperties.Name="Delete" ToolTip="Delete" Click="OnDelete" />
+                            <TextBlock x:Name="Heading" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Height="22" Margin="0,6" />
+                        </DockPanel>
+
+                        <StackPanel x:Name="ClipPanel">
+                            <TextBlock Style="{StaticResource Name}" Text="Shape" />
+                            <ListBox x:Name="ShapeBox" Style="{StaticResource Segments}" HorizontalAlignment="Left" AutomationProperties.Name="Shape" SelectionChanged="OnShape">
+                                <ListBoxItem>Original</ListBoxItem>
+                                <ListBoxItem>Vertical</ListBoxItem>
+                            </ListBox>
+                            <StackPanel x:Name="Volumes" />
+                            <Button x:Name="ResetButton" Content="Start over" HorizontalAlignment="Left" Margin="0,24,0,0" Background="{DynamicResource Line}" Click="OnReset" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="PiecePanel">
+                            <TextBlock Style="{StaticResource Name}" Text="Volume" />
+                            <ContentControl x:Name="PieceVolume" Focusable="False" />
+                            <TextBlock Style="{StaticResource Name}" Text="Speed" />
+                            <ListBox x:Name="SpeedBox" Style="{StaticResource Segments}" HorizontalAlignment="Left" AutomationProperties.Name="Speed" SelectionChanged="OnSpeed" />
+                            <DockPanel Margin="0,16,0,8">
+                                <TextBlock x:Name="ZoomText" DockPanel.Dock="Right" Foreground="{DynamicResource Text}" FontSize="13" />
+                                <TextBlock Text="Zoom" Foreground="{DynamicResource Muted}" FontSize="13" />
+                            </DockPanel>
+                            <editor:DragSlider x:Name="ZoomBox" Style="{StaticResource LengthSlider}" Minimum="1" Maximum="4" SmallChange="0.1" LargeChange="0.5" AutomationProperties.Name="Zoom" ValueChanged="OnZoom" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="TransitionPanel">
+                            <ListBox x:Name="TransitionBox" Margin="0,14,0,0" AutomationProperties.Name="Transition" SelectionChanged="OnTransition" />
+                            <StackPanel x:Name="TransitionTime">
+                                <TextBlock Style="{StaticResource Name}" Text="Length" />
+                                <ListBox x:Name="TimeBox" Style="{StaticResource Segments}" HorizontalAlignment="Left" AutomationProperties.Name="Transition length" SelectionChanged="OnTransitionTime">
+                                    <ListBoxItem>Short</ListBoxItem>
+                                    <ListBoxItem>Medium</ListBoxItem>
+                                    <ListBoxItem>Long</ListBoxItem>
+                                </ListBox>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel x:Name="TextPanel">
+                            <TextBox x:Name="WordsBox" Margin="0,14,0,0" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="140" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Text" TextChanged="OnWords" />
+                            <TextBlock Style="{StaticResource Name}" Text="Font" />
+                            <ComboBox x:Name="FontBox" AutomationProperties.Name="Font" SelectionChanged="OnFont" />
+                            <TextBlock Style="{StaticResource Name}" Text="Style" />
+                            <ListBox x:Name="LookBox" Style="{StaticResource Segments}" HorizontalAlignment="Left" AutomationProperties.Name="Style" SelectionChanged="OnLook">
+                                <ListBoxItem>Outline</ListBoxItem>
+                                <ListBoxItem>Box</ListBoxItem>
+                                <ListBoxItem>Plain</ListBoxItem>
+                            </ListBox>
+                            <TextBlock Style="{StaticResource Name}" Text="Color" />
+                            <WrapPanel x:Name="Swatches" Margin="-3,0,0,0" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="SoundPanel">
+                            <TextBlock x:Name="SoundName" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,8,0,0" />
+                            <TextBlock Style="{StaticResource Name}" Text="Volume" />
+                            <ContentControl x:Name="SoundVolume" Focusable="False" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" LastChildFill="False">
+                    <Button x:Name="PlayButton" Style="{StaticResource Symbol}" FontSize="18" Content="&#xE768;" AutomationProperties.Name="Play" ToolTip="Space" Click="OnPlay" />
+                    <TextBlock x:Name="TimeText" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" Margin="10,0,18,0" />
+                    <Button x:Name="StartButton" Style="{StaticResource Tool}" Tag="&#xE892;" Content="Set start" ToolTip="I" Click="OnSetStart" />
+                    <Button x:Name="EndButton" Style="{StaticResource Tool}" Tag="&#xE893;" Content="Set end" ToolTip="O" Click="OnSetEnd" />
+                    <TextBlock x:Name="RangeText" VerticalAlignment="Center" Margin="6,0,0,0" />
+                    <Button x:Name="RangeClear" Style="{StaticResource Symbol}" FontSize="12" Content="&#xE711;" AutomationProperties.Name="Clear start and end" Click="OnClearRange" />
+                    <TextBlock x:Name="Notice" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{DynamicResource Warning}" />
+                </DockPanel>
+                <editor:StageView x:Name="Stage" />
+            </DockPanel>
+        </DockPanel>
+
+        <Border x:Name="Saving" Background="{DynamicResource Veil}" Visibility="Collapsed">
+            <StackPanel Width="320" VerticalAlignment="Center">
+                <TextBlock x:Name="SavingText" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <ProgressBar x:Name="SavingBar" Maximum="1" Height="6" Margin="0,18,0,22" BorderThickness="0" Background="{DynamicResource Line}" Foreground="{DynamicResource Accent}" />
+                <Button x:Name="StopButton" Content="Cancel" HorizontalAlignment="Center" Click="OnStopSaving" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</local:AppWindow>

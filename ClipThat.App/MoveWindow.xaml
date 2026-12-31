@@ -1,0 +1,15 @@
+<local:AppWindow x:Class="ClipThat.App.MoveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ClipThat.App"
+        Title="Move" Width="420" Height="460" MinWidth="360" MinHeight="320" ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="20">
+        <DockPanel DockPanel.Dock="Bottom" Margin="3,14,3,0" LastChildFill="False">
+            <Button Content="Other folder" Click="OnBrowse" />
+            <Button x:Name="MoveButton" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Move" IsDefault="True" IsEnabled="False" Click="OnMove" />
+            <Button DockPanel.Dock="Right" Content="Cancel" IsCancel="True" Margin="0,0,8,0" />
+        </DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Move to game" FontWeight="SemiBold" Margin="3,0,0,12" />
+        <ListBox x:Name="GameList" SelectionChanged="OnSelect" MouseDoubleClick="OnDouble" />
+    </DockPanel>
+</local:AppWindow>

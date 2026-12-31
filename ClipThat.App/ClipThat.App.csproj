@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ClipThat</AssemblyName>
+    <RootNamespace>ClipThat.App</RootNamespace>
+    <ApplicationIcon>..\..\assets\clipthat.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClipThat.Core\ClipThat.Core.csproj" />
+    <ProjectReference Include="..\ClipThat.Engine\ClipThat.Engine.csproj" />
+    <Resource Include="..\..\assets\clipthat.ico" Link="clipthat.ico" />
+    <Resource Include="..\..\assets\themes\*.jpg" Link="themes\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

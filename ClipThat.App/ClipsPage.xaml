@@ -1,0 +1,230 @@
+<UserControl x:Class="ClipThat.App.ClipsPage" x:Name="Self"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ClipThat.App">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Shown" />
+        <Style x:Key="Badge" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#CC000000" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="6" />
+        </Style>
+
+        <DataTemplate DataType="{x:Type local:GameLine}">
+            <DockPanel Margin="3,8,14,10">
+                <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding Info}" Foreground="{DynamicResource Muted}" FontSize="13" Margin="12,0,0,1" VerticalAlignment="Bottom" />
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type local:ClipRow}">
+            <StackPanel x:Name="Whole" Width="216" Margin="3,0,11,14" Background="Transparent">
+                <StackPanel.ContextMenu>
+                    <ContextMenu Opened="OnMenu">
+                        <MenuItem Header="Create link">
+                            <MenuItem Header="1 hour" Tag="1" Click="OnLink" />
+                            <MenuItem Header="12 hours" Tag="12" Click="OnLink" />
+                            <MenuItem Header="1 day" Tag="24" Click="OnLink" />
+                            <MenuItem Header="3 days" Tag="72" Click="OnLink" />
+                        </MenuItem>
+                        <MenuItem Header="Copy link" Click="OnCopyLink" />
+                        <MenuItem Header="Copy for Discord" Click="OnCopyForDiscord" />
+                        <MenuItem Header="Copy" Click="OnCopy" />
+                        <MenuItem Header="Rename" Click="OnRename" />
+                        <MenuItem Header="{Binding FavoriteLabel}" Click="OnFavorite" />
+                        <MenuItem Header="Move" Click="OnMove" />
+                        <MenuItem Header="Delete" Click="OnDelete" />
+                    </ContextMenu>
+                </StackPanel.ContextMenu>
+                <Grid>
+                    <Button x:Name="Tile" Padding="0" Background="Transparent" Click="OnPlay" PreviewMouseLeftButtonDown="OnTileDown" PreviewMouseMove="OnTileMove" AutomationProperties.Name="{Binding Label}">
+                        <Border Width="216" Height="122" CornerRadius="8" Background="{DynamicResource Card}">
+                            <Grid>
+                                <Border x:Name="Picture" CornerRadius="8" Loaded="OnPicture" Unloaded="OnPictureGone" />
+                                <Border x:Name="Time" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="6" Padding="6,2" CornerRadius="4" Background="#CC000000">
+                                    <TextBlock Text="{Binding Length}" FontSize="12" Foreground="White" />
+                                </Border>
+                                <Border x:Name="Chosen" CornerRadius="8" BorderThickness="3" BorderBrush="{DynamicResource Accent}" Visibility="Collapsed" />
+                                <Border x:Name="Clipping" CornerRadius="8" Background="#A6000000" Visibility="Collapsed">
+                                    <StackPanel x:Name="ClippingText" VerticalAlignment="Center">
+                                        <Path Data="{StaticResource Clapperboard}" Fill="White" Width="30" Height="30" Stretch="Uniform" />
+                                        <TextBlock Text="Clipping" FontSize="15" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" Margin="0,8,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Button>
+                    <Button x:Name="Select" Style="{StaticResource Badge}" HorizontalAlignment="Left" VerticalAlignment="Top" Content="&#xE739;" ToolTip="Select"
+                            AutomationProperties.Name="Select clip" Click="OnSelect" Visibility="Hidden" />
+                    <Button x:Name="Star" Style="{StaticResource Badge}" HorizontalAlignment="Left" VerticalAlignment="Bottom" Content="&#xE734;" ToolTip="{Binding FavoriteLabel}"
+                            AutomationProperties.Name="{Binding FavoriteLabel}" Click="OnStar" Visibility="Hidden" />
+                    <Button x:Name="Edit" Style="{StaticResource Badge}" HorizontalAlignment="Right" VerticalAlignment="Top" Click="OnEdit" ToolTip="Edit" AutomationProperties.Name="Edit clip">
+                        <Path Data="{StaticResource Clapperboard}" Fill="White" Width="18" Height="18" Stretch="Uniform" />
+                    </Button>
+                </Grid>
+                <TextBox x:Name="NameBox" Margin="0,6,0,0" Visibility="{Binding Renaming, Converter={StaticResource Shown}}" AutomationProperties.Name="Clip name" MaxLength="100"
+                         IsVisibleChanged="OnNameBox" PreviewKeyDown="OnNameKey" LostKeyboardFocus="OnNameLeft" />
+                <TextBlock x:Name="Named" Text="{Binding Name}" FontSize="14" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis" Margin="2,8,0,-5" />
+                <TextBlock Text="{Binding Caption}" Foreground="{DynamicResource Muted}" FontSize="13" Margin="2,8,0,0" />
+            </StackPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Name}" Value="{x:Null}"><Setter TargetName="Named" Property="Visibility" Value="Collapsed" /></DataTrigger>
+                <DataTrigger Binding="{Binding Renaming}" Value="True"><Setter TargetName="Named" Property="Visibility" Value="Collapsed" /></DataTrigger>
+                <Trigger SourceName="Whole" Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Select" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="Star" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <Trigger SourceName="Whole" Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter TargetName="Select" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="Star" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <DataTrigger Binding="{Binding Selecting, ElementName=Self}" Value="True"><Setter TargetName="Select" Property="Visibility" Value="Visible" /></DataTrigger>
+                <DataTrigger Binding="{Binding Favorite}" Value="True">
+                    <Setter TargetName="Star" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="Star" Property="Content" Value="&#xE735;" />
+                    <Setter TargetName="Star" Property="Foreground" Value="#FFD257" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Selected}" Value="True">
+                    <Setter TargetName="Chosen" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="Select" Property="Content" Value="&#xE73E;" />
+                    <Setter TargetName="Select" Property="Background" Value="{DynamicResource Accent}" />
+                    <Setter TargetName="Select" Property="Foreground" Value="{DynamicResource OnAccent}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Clipping}" Value="True">
+                    <Setter TargetName="Clipping" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="Time" Property="Visibility" Value="Collapsed" />
+                    <Setter TargetName="Edit" Property="Visibility" Value="Collapsed" />
+                    <Setter TargetName="Select" Property="Visibility" Value="Collapsed" />
+                    <Setter TargetName="Star" Property="Visibility" Value="Collapsed" />
+                    <Setter TargetName="Whole" Property="IsHitTestVisible" Value="False" />
+                    <Setter TargetName="Tile" Property="Focusable" Value="False" />
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="ClippingText" Storyboard.TargetProperty="Opacity" From="1" To="0.45" Duration="0:0:0.55" AutoReverse="True" RepeatBehavior="Forever" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type local:ClipLine}">
+            <ItemsControl ItemsSource="{Binding Clips}" Focusable="False">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid>
+        <DockPanel x:Name="Library" Visibility="Collapsed">
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,14" Height="44">
+                <DockPanel x:Name="Header">
+                    <Button DockPanel.Dock="Right" Content="Open folder" VerticalAlignment="Center" Click="OnOpenFolder" />
+                    <ToggleButton x:Name="FavoritesOnly" DockPanel.Dock="Right" Margin="8,0" Width="38" Height="38" Cursor="Hand" ToolTip="Favorites" AutomationProperties.Name="Favorites"
+                                  FocusVisualStyle="{StaticResource Focus}" Click="OnFilter">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border Background="{DynamicResource Card}" CornerRadius="7">
+                                    <TextBlock x:Name="Icon" Text="&#xE734;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="Icon" Property="Text" Value="&#xE735;" />
+                                        <Setter TargetName="Icon" Property="Foreground" Value="#FFD257" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+                    <Grid DockPanel.Dock="Right" Width="170" VerticalAlignment="Center">
+                        <TextBox x:Name="SearchBox" AutomationProperties.Name="Search clips" TextChanged="OnSearch" />
+                        <TextBlock x:Name="SearchHint" Text="Search" Foreground="{DynamicResource Muted}" Margin="13,0" VerticalAlignment="Center" IsHitTestVisible="False" />
+                    </Grid>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource Title}" Text="Clips" />
+                        <TextBlock x:Name="Total" Foreground="{DynamicResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel x:Name="SelectionBar" Visibility="Collapsed" LastChildFill="False">
+                    <TextBlock x:Name="SelectionText" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource Text}" VerticalAlignment="Center" />
+                    <Button DockPanel.Dock="Right" Content="Cancel" VerticalAlignment="Center" Click="OnUnselect" />
+                    <Button DockPanel.Dock="Right" Content="Delete" VerticalAlignment="Center" Margin="0,0,8,0" Click="OnDelete" />
+                    <Button DockPanel.Dock="Right" Content="Move" VerticalAlignment="Center" Margin="0,0,8,0" Click="OnMove" />
+                    <Button x:Name="FavoriteButton" DockPanel.Dock="Right" Content="Favorite" VerticalAlignment="Center" Margin="0,0,8,0" Click="OnFavorite" />
+                </DockPanel>
+            </Grid>
+            <TextBlock x:Name="ClipNotice" DockPanel.Dock="Top" Foreground="{DynamicResource Warning}" TextWrapping="Wrap" Margin="3,0,0,8" Visibility="Collapsed" />
+            <Grid>
+                <TextBlock x:Name="Empty" Text="No clips yet" Foreground="{DynamicResource Muted}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <ItemsControl x:Name="Lines" Focusable="False" SizeChanged="OnResized" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.ScrollUnit="Pixel"
+                              VirtualizingPanel.CacheLengthUnit="Page" VirtualizingPanel.CacheLength="0.5">
+                    <ItemsControl.Template>
+                        <ControlTemplate TargetType="ItemsControl">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" CanContentScroll="True" Focusable="False"><ItemsPresenter /></ScrollViewer>
+                        </ControlTemplate>
+                    </ItemsControl.Template>
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                <Border x:Name="LinkBar" HorizontalAlignment="Center" Margin="0,0,0,10" Padding="18,8,8,8" CornerRadius="9" Background="{DynamicResource Popup}"
+                        BorderBrush="{DynamicResource Line}" BorderThickness="1" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,18,0">
+                            <TextBlock x:Name="LinkText" Foreground="{DynamicResource Text}" TextWrapping="Wrap" MaxWidth="330" />
+                            <ProgressBar x:Name="LinkProgress" Width="220" Height="4" Maximum="1" Margin="0,8,0,2" BorderThickness="0" HorizontalAlignment="Left"
+                                         Background="{DynamicResource Line}" Foreground="{DynamicResource Accent}" AutomationProperties.Name="Link progress" />
+                        </StackPanel>
+                        <Button x:Name="LinkCancel" Content="Cancel" VerticalAlignment="Center" Background="{DynamicResource Track}" Click="OnLinkCancel" />
+                        <Button x:Name="LinkAgree" Content="Create link" Style="{StaticResource Primary}" VerticalAlignment="Center" Margin="8,0,0,0" Click="OnLinkAgree" />
+                    </StackPanel>
+                </Border>
+                <Border x:Name="UndoBar" HorizontalAlignment="Center" Margin="0,0,0,10" Padding="18,8,8,8" CornerRadius="9" Background="{DynamicResource Popup}"
+                        BorderBrush="{DynamicResource Line}" BorderThickness="1" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="UndoText" Foreground="{DynamicResource Text}" VerticalAlignment="Center" Margin="0,0,18,0" />
+                        <Button Content="Undo" Background="{DynamicResource Track}" Click="OnUndo" />
+                    </StackPanel>
+                </Border>
+                </StackPanel>
+            </Grid>
+        </DockPanel>
+
+        <local:SetupPage x:Name="Setup" Visibility="Collapsed" MaxWidth="560" />
+
+        <DockPanel x:Name="Chooser" Visibility="Collapsed" MaxWidth="560">
+            <TextBlock x:Name="ChooserStep" DockPanel.Dock="Top" Text="1 of 3" Foreground="{DynamicResource Muted}" Margin="3,0,0,6" />
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Title}" Text="Where should clips be saved?" Margin="3,0,0,6" />
+            <TextBlock x:Name="Missing" DockPanel.Dock="Top" Foreground="{DynamicResource Warning}" TextWrapping="Wrap" Margin="3,4,0,0" Visibility="Collapsed" />
+            <StackPanel DockPanel.Dock="Bottom">
+                <DockPanel Margin="3,12,3,0">
+                    <Button DockPanel.Dock="Right" Content="Browse" Margin="8,0,0,0" Click="OnBrowse" />
+                    <TextBox x:Name="PathBox" AutomationProperties.Name="Clip folder" TextChanged="OnPathChanged" />
+                </DockPanel>
+                <TextBlock x:Name="Notice" Foreground="{DynamicResource Warning}" TextWrapping="Wrap" Margin="3,12,3,0" Visibility="Collapsed" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,3,0">
+                    <Button x:Name="CancelButton" Content="Cancel" Margin="0,0,8,0" Click="OnCancel" />
+                    <Button x:Name="SaveButton" Style="{StaticResource Primary}" Content="Save clips here" IsEnabled="False" Click="OnSave" />
+                </StackPanel>
+            </StackPanel>
+            <ListBox x:Name="Drives" Margin="0,14,0,0" SelectionChanged="OnDrive">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Space}" Foreground="{DynamicResource Muted}" />
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
+                            <ProgressBar Value="{Binding Used, Mode=OneWay}" Maximum="1" Height="4" Margin="0,10,0,2" BorderThickness="0"
+                                         Background="{DynamicResource Line}" Foreground="{DynamicResource Muted}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+    </Grid>
+</UserControl>

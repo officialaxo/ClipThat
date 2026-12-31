@@ -1,0 +1,91 @@
+<UserControl x:Class="ClipThat.App.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="Point" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Words" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="20" />
+            <Setter Property="Margin" Value="0,4,24,16" />
+        </Style>
+    </UserControl.Resources>
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+            <TextBlock Style="{StaticResource Title}" Text="About ClipThat" />
+            <TextBlock x:Name="Subtitle" Text="A free clipping app that keeps your clips on your PC." Foreground="{DynamicResource Muted}" Margin="1,6,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel>
+                <Expander Header="How it works" Tag="&#xE946;" IsExpanded="True">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Point}" Text="It waits for a game" />
+                        <TextBlock Style="{StaticResource Words}" Text="ClipThat sits in the tray. Recording starts by itself when a game opens and stops when it closes." />
+                        <TextBlock Style="{StaticResource Point}" Text="Quick Clip" />
+                        <TextBlock Style="{StaticResource Words}" Text="The last moments are always kept, up to 10 minutes. Press your clip key or say &quot;Clip that&quot; to save them. Everything else is thrown away." />
+                        <TextBlock Style="{StaticResource Point}" Text="Full session" />
+                        <TextBlock Style="{StaticResource Words}" Text="The whole game is saved when you close it, if you played for at least a minute. The clip key still saves Quick Clips along the way, and a bookmark key marks moments to find in the editor. There you can save parts of the session as new clips and keep the session." />
+                        <TextBlock Style="{StaticResource Point}" Text="Your privacy" />
+                        <TextBlock Style="{StaticResource Words}" Text="Only the game is recorded. If you switch to another window, the clip shows a cover instead of your screen. Clips are normal MP4 files in the folder you chose." />
+                    </StackPanel>
+                </Expander>
+                <Expander Header="Questions" Tag="&#xE9CE;">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Point}" Text="Does it slow down my game?" />
+                        <TextBlock Style="{StaticResource Words}" Text="A little. Recording at 1080p and 60 FPS cost between 0% and 5% of the FPS in the three games it was measured in. A game that already runs at its FPS limit usually loses nothing. A weaker PC can lose more. If a game struggles, choose Light under Settings, Video." />
+                        <TextBlock Style="{StaticResource Point}" Text="Can I get banned for using it?" />
+                        <TextBlock Style="{StaticResource Words}" Text="ClipThat never goes inside a game or changes it. No program can promise what every anti-cheat will do." />
+                        <TextBlock Style="{StaticResource Point}" Text="Is it always listening to me?" />
+                        <TextBlock Style="{StaticResource Words}" Text="No. The microphone is off until you turn on recording your voice or &quot;Clip that&quot;. Your voice is handled on this PC and never sent anywhere." />
+                        <TextBlock Style="{StaticResource Point}" Text="Can I record Discord or music too?" />
+                        <TextBlock Style="{StaticResource Words}" Text="Yes. Add the app under Settings, Sound and voice. Each one gets its own sound track with its own volume." />
+                        <TextBlock Style="{StaticResource Point}" Text="My game isn't being recorded." />
+                        <TextBlock Style="{StaticResource Words}" Text="Check that it is on under Games. If it isn't listed, use Add game." />
+                        <TextBlock Style="{StaticResource Point}" Text="What if recording stops by itself?" />
+                        <TextBlock Style="{StaticResource Words}" Text="A box in the game says why, with a sound. ClipThat keeps trying until the game closes, and shows a box when it is recording again. A full session is then saved in two parts." />
+                        <TextBlock Style="{StaticResource Point}" Text="My keys do nothing in one game." />
+                        <TextBlock Style="{StaticResource Words}" Text="The game may run as administrator, and Windows then hides your keys from ClipThat. While that game is open, the ClipThat window has a button that fixes it until you quit ClipThat." />
+                        <TextBlock Style="{StaticResource Point}" Text="How do I share a clip on Discord?" />
+                        <TextBlock Style="{StaticResource Words}" Text="Right-click a clip and choose Copy for Discord, then paste it. ClipThat makes a copy of up to 20 MB, so it works without Nitro, and long clips look less sharp. For full quality, choose Create link and paste that instead. You can also drag a clip straight into another program." />
+                        <TextBlock Style="{StaticResource Point}" Text="Can one game have its own settings?" />
+                        <TextBlock Style="{StaticResource Words}" Text="Yes. Open Games and press the settings button next to the game." />
+                        <TextBlock Style="{StaticResource Point}" Text="Can I get a deleted clip back?" />
+                        <TextBlock Style="{StaticResource Words}" Text="Yes, from the Recycle Bin. Full sessions removed by the storage limit are gone for good." />
+                    </StackPanel>
+                </Expander>
+                <Expander Header="What makes it different" Tag="&#xE734;">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Point}" Text="Your clips stay on your PC" />
+                        <TextBlock Style="{StaticResource Words}" Text="There is no account, and nothing is uploaded unless you create a link. If you used the installer, ClipThat asks GitHub once a day for a new version. You can turn that off under Settings, General." />
+                        <TextBlock Style="{StaticResource Point}" Text="Free, with nothing held back" />
+                        <TextBlock Style="{StaticResource Words}" Text="No ads, no watermark and no paid version." />
+                        <TextBlock Style="{StaticResource Point}" Text="Sound you can fix later" />
+                        <TextBlock Style="{StaticResource Words}" Text="The game, your voice and every app are separate, so you can turn one down after the fact." />
+                        <TextBlock Style="{StaticResource Point}" Text="An editor is built in" />
+                        <TextBlock Style="{StaticResource Words}" Text="Cut, add text and sounds, hide parts of the screen, zoom, change speed or make a vertical video." />
+                    </StackPanel>
+                </Expander>
+                <Expander Header="What it can't do" Tag="&#xE7BA;">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Point}" Text="Links use someone else's host" />
+                        <TextBlock Style="{StaticResource Words}" Text="ClipThat has no servers, because there is no budget for them. Links are kept by Litterbox, a free file host, and stop working after 3 days at most. You can't delete one sooner, clips over 500 MB lose some quality, and Litterbox may be blocked in some countries." />
+                        <TextBlock Style="{StaticResource Point}" Text="No automatic highlights" />
+                        <TextBlock Style="{StaticResource Words}" Text="ClipThat doesn't notice kills or wins. You choose what to clip." />
+                        <TextBlock Style="{StaticResource Point}" Text="No backup" />
+                        <TextBlock Style="{StaticResource Words}" Text="If the drive fails, your clips are lost." />
+                        <TextBlock Style="{StaticResource Point}" Text="Things on top of the game are recorded" />
+                        <TextBlock Style="{StaticResource Words}" Text="Small overlays and pop-ups above the game show up in the clip." />
+                        <TextBlock Style="{StaticResource Point}" Text="Some games may not work" />
+                        <TextBlock Style="{StaticResource Words}" Text="ClipThat tells you in the game when it gets no picture, or only a black one. Borderless or windowed mode usually solves that." />
+                        <TextBlock Style="{StaticResource Point}" Text="It is new" />
+                        <TextBlock Style="{StaticResource Words}" Text="It needs Windows and a graphics card that can encode video. It has been tested on one PC so far." />
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

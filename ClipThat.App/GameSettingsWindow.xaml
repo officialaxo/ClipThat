@@ -1,0 +1,43 @@
+<local:AppWindow x:Class="ClipThat.App.GameSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ClipThat.App"
+        Title="Game settings" Width="460" Height="500" MinWidth="420" MinHeight="460" ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="20">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0" LastChildFill="False">
+            <Button x:Name="ResetButton" Content="Use usual settings" Click="OnReset" />
+            <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Save" IsDefault="True" Click="OnSave" />
+            <Button DockPanel.Dock="Right" Content="Cancel" IsCancel="True" Margin="0,0,8,0" />
+        </DockPanel>
+        <TextBlock x:Name="Heading" DockPanel.Dock="Top" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,0,18" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,12">
+                <ComboBox x:Name="ModeBox" DockPanel.Dock="Right" Width="210" AutomationProperties.Name="Recording mode" />
+                <TextBlock Text="Recording mode" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+            <DockPanel Margin="0,0,0,12">
+                <ComboBox x:Name="LengthBox" DockPanel.Dock="Right" Width="210" IsEditable="True" IsTextSearchEnabled="False" StaysOpenOnEdit="True" AutomationProperties.Name="Quick Clip length" />
+                <TextBlock Text="Quick Clip length" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+            <DockPanel Margin="0,0,0,12">
+                <ComboBox x:Name="ResolutionBox" DockPanel.Dock="Right" Width="210" AutomationProperties.Name="Resolution" />
+                <TextBlock Text="Resolution" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+            <DockPanel Margin="0,0,0,12">
+                <ComboBox x:Name="RateBox" DockPanel.Dock="Right" Width="210" AutomationProperties.Name="Frame rate" />
+                <TextBlock Text="Frame rate" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+            <DockPanel Margin="0,0,0,12">
+                <ComboBox x:Name="QualityBox" DockPanel.Dock="Right" Width="210" AutomationProperties.Name="Quality" />
+                <TextBlock Text="Quality" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+            <DockPanel Margin="0,0,0,12">
+                <ComboBox x:Name="MicBox" DockPanel.Dock="Right" Width="210" AutomationProperties.Name="Record my voice" />
+                <TextBlock Text="Record my voice" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+            <TextBlock x:Name="Notice" Text="Type a length like 45 sec or 2 min." Foreground="{DynamicResource Warning}" FontSize="12" Visibility="Collapsed" />
+        </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</local:AppWindow>

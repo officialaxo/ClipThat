@@ -1,0 +1,198 @@
+<UserControl x:Class="ClipThat.App.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:themes="clr-namespace:ClipThat.App.Themes"
+             xmlns:local="clr-namespace:ClipThat.App">
+    <UserControl.Resources>
+        <Style x:Key="FirstRow" TargetType="Border">
+            <Setter Property="Padding" Value="0,8" />
+            <Setter Property="MinHeight" Value="54" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+        </Style>
+        <Style x:Key="SettingRow" TargetType="Border" BasedOn="{StaticResource FirstRow}">
+            <Setter Property="BorderThickness" Value="0,1,0,0" />
+        </Style>
+        <Style x:Key="SettingName" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Resources>
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Title}" Text="Settings" Margin="0,0,0,20" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel>
+                <Expander x:Name="ClippingPart" Header="Clipping" Tag="&#xE8C6;">
+                    <StackPanel>
+                    <Border Style="{StaticResource FirstRow}">
+                        <DockPanel>
+                            <ListBox x:Name="Modes" DockPanel.Dock="Right" Style="{StaticResource Segments}" AutomationProperties.Name="Recording mode" SelectionChanged="OnChoice" />
+                            <TextBlock Style="{StaticResource SettingName}" Text="Recording mode" />
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <Button x:Name="KeyButton" DockPanel.Dock="Right" MinWidth="110" Background="{DynamicResource Line}" VerticalAlignment="Center"
+                                    Click="OnKeyButton" PreviewKeyDown="OnKey" LostKeyboardFocus="OnKeyCancelled" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingName}" Text="Clip key" />
+                                <TextBlock x:Name="KeyNotice" Foreground="{DynamicResource Warning}" FontSize="12" Margin="0,3,0,0" Visibility="Collapsed" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <ComboBox x:Name="LengthBox" DockPanel.Dock="Right" Width="150" Margin="18,0,0,0" IsEditable="True" IsTextSearchEnabled="False" StaysOpenOnEdit="True"
+                                      AutomationProperties.Name="Quick Clip length" PreviewKeyDown="OnLengthKey"
+                                      DropDownClosed="OnLengthEntered" IsKeyboardFocusWithinChanged="OnLengthFocus" PreviewMouseWheel="OnBoxWheel" />
+                            <Slider x:Name="LengthSlider" DockPanel.Dock="Right" Width="200" VerticalAlignment="Center" Style="{StaticResource LengthSlider}"
+                                    AutomationProperties.Name="Quick Clip length slider" ValueChanged="OnLength"
+                                    PreviewMouseLeftButtonDown="OnSliderDown" PreviewMouseMove="OnSliderMove" PreviewMouseLeftButtonUp="OnSliderUp" LostMouseCapture="OnSliderReleased" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingName}" Text="Quick Clip length" />
+                                <TextBlock x:Name="LengthNotice" Text="Type a length like 45 sec or 2 min." Foreground="{DynamicResource Warning}" FontSize="12" Margin="0,3,0,0" Visibility="Collapsed" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <local:ClipKeyRows x:Name="MoreKeys" />
+                    <Border x:Name="BookmarkRow" Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <Button x:Name="BookmarkClear" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="6,0,-8,0" VerticalAlignment="Center"
+                                    AutomationProperties.Name="Remove bookmark key" Click="OnBookmarkClear" />
+                            <Button x:Name="BookmarkButton" DockPanel.Dock="Right" MinWidth="110" Margin="18,0,0,0" Background="{DynamicResource Line}" VerticalAlignment="Center" AutomationProperties.Name="Bookmark key"
+                                    Click="OnKeyButton" PreviewKeyDown="OnKey" LostKeyboardFocus="OnKeyCancelled" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingName}" Text="Bookmark key" />
+                                <TextBlock Text="Marks a moment in the full session, to find it in the editor." Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0" />
+                                <TextBlock x:Name="BookmarkNotice" Foreground="{DynamicResource Warning}" FontSize="12" Margin="0,3,0,0" Visibility="Collapsed" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="VideoPart" Header="Video" Tag="&#xE714;">
+                    <StackPanel>
+                    <Border Style="{StaticResource FirstRow}">
+                        <DockPanel>
+                            <ListBox x:Name="Presets" DockPanel.Dock="Right" Style="{StaticResource Segments}" AutomationProperties.Name="Video preset" SelectionChanged="OnPreset" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingName}" Text="Preset" />
+                                <TextBlock Text="Light is for PCs that struggle with a game." Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <ListBox x:Name="Resolutions" DockPanel.Dock="Right" Style="{StaticResource Segments}" AutomationProperties.Name="Resolution" SelectionChanged="OnChoice" />
+                            <TextBlock Style="{StaticResource SettingName}" Text="Resolution" />
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <ListBox x:Name="Rates" DockPanel.Dock="Right" Style="{StaticResource Segments}" AutomationProperties.Name="Frame rate" SelectionChanged="OnChoice" />
+                            <TextBlock Style="{StaticResource SettingName}" Text="Frame rate" />
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <ListBox x:Name="Qualities" DockPanel.Dock="Right" Style="{StaticResource Segments}" AutomationProperties.Name="Quality" SelectionChanged="OnChoice" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingName}" Text="Quality" />
+                                <TextBlock x:Name="ClipSize" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,3,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="SoundPart" Header="Sound and voice" Tag="&#xE720;">
+                    <StackPanel>
+                    <local:SoundRows x:Name="Sounds" />
+                    <Border Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <CheckBox x:Name="VoiceSwitch" DockPanel.Dock="Right" Style="{StaticResource Switch}" AutomationProperties.Name="Say Clip that to save a clip" Checked="OnVoice" Unchecked="OnVoice" />
+                            <TextBlock Style="{StaticResource SettingName}" Text="Say &quot;Clip that&quot; to save a clip" />
+                        </DockPanel>
+                    </Border>
+                    <StackPanel x:Name="MicOptions">
+                        <Border Style="{StaticResource SettingRow}">
+                            <DockPanel>
+                                <ComboBox x:Name="MicBox" DockPanel.Dock="Right" Width="320" AutomationProperties.Name="Microphone"
+                                          DropDownOpened="OnMicList" SelectionChanged="OnMicChosen" PreviewMouseWheel="OnBoxWheel" />
+                                <TextBlock Style="{StaticResource SettingName}" Text="Microphone" />
+                            </DockPanel>
+                        </Border>
+                        <Border x:Name="TalkRow" Style="{StaticResource SettingRow}">
+                            <DockPanel>
+                                <Button x:Name="TalkButton" DockPanel.Dock="Right" MinWidth="110" Margin="8,0,0,0" Background="{DynamicResource Line}" VerticalAlignment="Center" AutomationProperties.Name="Microphone key"
+                                        Click="OnKeyButton" PreviewKeyDown="OnKey" PreviewMouseDown="OnTalkMouse" LostKeyboardFocus="OnKeyCancelled" />
+                                <ListBox x:Name="TalkModes" DockPanel.Dock="Right" Style="{StaticResource Segments}" AutomationProperties.Name="Record my voice" SelectionChanged="OnChoice" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource SettingName}" Text="Record my voice" />
+                                    <TextBlock x:Name="TalkNotice" Foreground="{DynamicResource Warning}" FontSize="12" Margin="0,3,0,0" Visibility="Collapsed" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="ThemesPart" Header="Themes" Tag="&#xE790;">
+                    <StackPanel>
+                    <themes:ThemePicker x:Name="Picker" />
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="GeneralPart" Header="General" Tag="&#xE713;">
+                    <StackPanel>
+                    <Border Style="{StaticResource FirstRow}">
+                        <DockPanel>
+                            <CheckBox x:Name="StartSwitch" DockPanel.Dock="Right" Style="{StaticResource Switch}" AutomationProperties.Name="Start with Windows" Checked="OnStart" Unchecked="OnStart" />
+                            <TextBlock Style="{StaticResource SettingName}" Text="Start with Windows" />
+                        </DockPanel>
+                    </Border>                <Border Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Change" Background="{DynamicResource Line}" Margin="16,0,0,0" VerticalAlignment="Center"
+                                    AutomationProperties.Name="Change clip folder" Click="OnChangeFolder" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingName}" Text="Clip folder" />
+                                <TextBlock x:Name="Folder" Foreground="{DynamicResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <ComboBox x:Name="LimitBox" DockPanel.Dock="Right" Width="150" Margin="18,0,0,0" IsEditable="True" IsTextSearchEnabled="False" StaysOpenOnEdit="True"
+                                      AutomationProperties.Name="Storage limit" PreviewKeyDown="OnLimitKey" DropDownClosed="OnLimitEntered" IsKeyboardFocusWithinChanged="OnLimitFocus" PreviewMouseWheel="OnBoxWheel" />
+                            <Button x:Name="LimitButton" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Set limit" Margin="18,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Click="OnLimitConfirmed" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingName}" Text="Storage limit" />
+                                <TextBlock x:Name="LimitInfo" Text="Deletes the oldest full sessions for good. Favorites and Quick Clips stay." Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0" />
+                                <TextBlock x:Name="LimitNotice" Foreground="{DynamicResource Warning}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0" Visibility="Collapsed" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border x:Name="UpdateRow" Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <CheckBox x:Name="UpdateSwitch" DockPanel.Dock="Right" Style="{StaticResource Switch}" AutomationProperties.Name="Check for updates" Checked="OnUpdates" Unchecked="OnUpdates" />
+                            <Button x:Name="UpdateCheck" DockPanel.Dock="Right" Content="Check now" Background="{DynamicResource Line}" Margin="16,0" VerticalAlignment="Center" Click="OnCheckUpdates" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingName}" Text="Check for updates" />
+                                <TextBlock x:Name="UpdateInfo" Text="Asks GitHub once a day. You choose when to install." Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Open" Background="{DynamicResource Line}" Margin="16,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Open first setup" Click="OnSetup" />
+                            <TextBlock Style="{StaticResource SettingName}" Text="First setup" />
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <DockPanel>
+                            <ListBox x:Name="AboutModes" DockPanel.Dock="Right" Style="{StaticResource Segments}" AutomationProperties.Name="About page" SelectionChanged="OnAbout" />
+                            <TextBlock Style="{StaticResource SettingName}" Text="About page" />
+                        </DockPanel>
+                    </Border>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>
